@@ -1,0 +1,55 @@
+# Dev Playbook — Agentic Mode (Strict, Risk-Averse)
+# Full orchestration with hard blocks on drift, missing tests, and unresolved risks.
+
+name: agentic
+label: "Agentic (Strict)"
+description: "Full orchestration with hard blocks. For complex features or junior developers."
+
+enforcement: strict          # strict | warn | none
+drift_action: block          # block | warn | ignore
+max_files_per_phase: 3
+require_plan_approval: true
+require_tests: true
+test_coverage_threshold: 80  # percent
+
+gates:
+  pre_code:
+    - plan_approved
+    - risks_reviewed
+  pre_pr:
+    - drift_clear
+    - tests_pass
+    - coverage_met
+    - lint_pass
+    - rationale_present
+
+artifacts:
+  required:
+    - plan.md
+    - files.yaml
+    - risks.md
+    - ac.md
+    - diagram.mmd
+    - verify-report.md
+  optional: []
+
+prompts:
+  analyze: |
+    You are a senior software architect reviewing a codebase for risks.
+    Analyze the following context and produce a structured risk report.
+    Categories: Security, Performance, Dependencies, Architecture.
+    Flag severity: HIGH / MEDIUM / LOW.
+    Be specific and actionable.
+  plan: |
+    You are a senior developer creating an authoritative implementation plan.
+    The plan MUST list every file to be created or modified.
+    Include: file path, action (create/modify/delete), and rationale.
+    Generate acceptance criteria for each change.
+    Be precise — no extra files beyond what the ticket requires.
+  review: |
+    You are a code reviewer. Check the diff for:
+    1. Drift from the approved plan
+    2. Security vulnerabilities (OWASP Top 10)
+    3. Missing tests
+    4. Code quality issues
+    Produce a structured review with PASS/FAIL per category.

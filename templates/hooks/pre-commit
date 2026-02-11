@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Dev Playbook — Pre-commit Hook
+# Runs verify check before allowing commits.
+# Install: cp .dev-playbook/hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+
+set -e
+
+# Check if dev-playbook is available
+if ! command -v dev-playbook &> /dev/null; then
+  if ! npx --no -- dev-playbook --version &> /dev/null; then
+    echo "[dev-playbook] CLI not found — skipping pre-commit verify"
+    exit 0
+  fi
+  PLAYBOOK="npx --no -- dev-playbook"
+else
+  PLAYBOOK="dev-playbook"
+fi
+
+# Load config to check mode
+CONFIG_FILE=".dev-playbook/config.yaml"
+if [ ! -f "$CONFIG_FILE" ]; then
+  echo "[dev-playbook] No config found — skipping pre-commit verify"
+  exit 0
+fi
+
+# Extract mode from config
+MODE=$(grep "^mode:" "$CONFIG_FILE" | awk '{print $2}' || echo "vibe")
+
+echo "[dev-playbook] Running pre-commit verify (mode: $MODE)..."
+
+# Run verify — exit code depends on mode
+if [ "$MODE" = "collaborative" ]; then
+  $PLAYBOOK verify 2>&1 || true
+elif [ "$MODE" = "vibe" ]; then
+  $PLAYBOOK verify 2>&1 || {
+    echo "[dev-playbook] WARNING: Verify found issues (mode: vibe — commit allowed)"
+  }
+else
+  # Agentic mode — hard block
+  $PLAYBOOK verify 2>&1 || {
+    echo "[dev-playbook] BLOCKED: Verify failed (mode: agentic — fix issues before committing)"
+    exit 1
+  }
+fi
+
+echo "[dev-playbook] Pre-commit verify complete."

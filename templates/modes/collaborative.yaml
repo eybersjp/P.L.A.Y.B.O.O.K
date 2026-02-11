@@ -1,0 +1,38 @@
+# Dev Playbook — Collaborative Mode (Loose, Experimental)
+# No enforcement. For spikes, prototypes, and experiments.
+
+name: collaborative
+label: "Collaborative (Loose)"
+description: "Guidance only, no enforcement. For spikes, prototypes, and experimentation."
+
+enforcement: none            # strict | warn | none
+drift_action: ignore         # block | warn | ignore
+max_files_per_phase: null    # unlimited
+require_plan_approval: false
+require_tests: false
+test_coverage_threshold: 0   # no minimum
+
+gates:
+  pre_code: []
+  pre_pr: []
+
+artifacts:
+  required:
+    - plan.md
+  optional:
+    - files.yaml
+    - risks.md
+    - ac.md
+    - diagram.mmd
+    - verify-report.md
+
+prompts:
+  analyze: |
+    Briefly scan this context and note any major risks.
+    Keep it high-level and informal.
+  plan: |
+    Sketch a loose implementation plan.
+    List files you expect to touch. This is guidance, not a contract.
+  review: |
+    Quick review of this diff. Flag anything that looks broken.
+    No need for formal structure.

@@ -1,0 +1,10 @@
+# Authoritative file list for {{TICKET_ID}}
+# Action: create | modify | delete
+
+files: []
+  # - path: src/example.js
+  #   action: create
+  #   rationale: "New module for feature X"
+  # - path: src/existing.js
+  #   action: modify
+  #   rationale: "Add integration with feature X"

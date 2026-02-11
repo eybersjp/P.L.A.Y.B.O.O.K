@@ -1,0 +1,46 @@
+# Dev Playbook — Vibe Mode (Medium, Senior-Led)
+# Warnings instead of blocks. Flexible file guidelines.
+
+name: vibe
+label: "Vibe (Medium)"
+description: "Warnings instead of blocks. For quick features with senior oversight."
+
+enforcement: warn            # strict | warn | none
+drift_action: warn           # block | warn | ignore
+max_files_per_phase: 5
+require_plan_approval: false
+require_tests: true
+test_coverage_threshold: 60  # percent
+
+gates:
+  pre_code: []
+  pre_pr:
+    - tests_pass
+    - lint_pass
+    - rationale_present
+
+artifacts:
+  required:
+    - plan.md
+    - files.yaml
+    - risks.md
+  optional:
+    - ac.md
+    - diagram.mmd
+    - verify-report.md
+
+prompts:
+  analyze: |
+    Review this codebase context and flag the top risks.
+    Focus on: Security, Performance, Dependencies.
+    Keep it brief and actionable.
+  plan: |
+    Create an implementation plan listing files to create or modify.
+    Include rationale for each file. Keep it practical.
+    The plan is a guide, not a hard contract.
+  review: |
+    Review this diff for quality issues:
+    1. Obvious bugs or security issues
+    2. Missing test coverage
+    3. Code style problems
+    Produce a brief summary with recommendations.

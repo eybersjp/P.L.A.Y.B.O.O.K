@@ -1,0 +1,45 @@
+{
+  "name": "dev-playbook",
+  "version": "1.0.0",
+  "description": "Repo-native CLI framework for AI-assisted development with mode-based orchestration",
+  "main": "src/cli.js",
+  "bin": {
+    "dev-playbook": "./bin/dev-playbook.js"
+  },
+  "scripts": {
+    "start": "node bin/dev-playbook.js",
+    "test": "jest --coverage",
+    "lint": "eslint src/ tests/",
+    "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\""
+  },
+  "keywords": [
+    "cli",
+    "ai",
+    "development",
+    "playbook",
+    "orchestration",
+    "drift-detection",
+    "code-quality"
+  ],
+  "author": "Ai1 Software Company",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^12.1.0",
+    "js-yaml": "^4.1.0",
+    "ora": "^5.4.1"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.3.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "templates/"
+  ]
+}
